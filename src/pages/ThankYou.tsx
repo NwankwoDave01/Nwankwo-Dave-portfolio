@@ -29,7 +29,7 @@ const ThankYou = () => {
             Got it — thanks!
           </h1>
           <p className="text-base text-muted-foreground mb-8 leading-relaxed">
-            Your request just landed in my inbox and WhatsApp. I'll reply within 24 hours
+            Your request just landed in my inbox. I'll reply within 24 hours
             with next steps and a few clarifying questions.
           </p>
 

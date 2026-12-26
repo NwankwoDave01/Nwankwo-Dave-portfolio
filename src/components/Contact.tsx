@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail, Send, Linkedin, ArrowRight, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { supabase } from "@/integrations/supabase/client";
+import { sendLead } from "@/lib/sendLead";
 import { buildWhatsAppUrl } from "@/lib/landingConfig";
 
 const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "", website: "" };
@@ -30,30 +30,19 @@ const Contact = () => {
     setFailed(false);
 
     try {
-      const params = new URLSearchParams(window.location.search);
-      const { error } = await supabase.from("leads").insert({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        // The leads table needs these columns, so say plainly when they were not asked for.
-        whatsapp: formData.whatsapp.trim() || "Not given",
-        service: "Contact form message",
-        budget: "Not given",
-        timeline: "Not given",
-        context: formData.message.trim(),
+      await sendLead({
+        name: formData.name,
+        email: formData.email,
+        whatsapp: formData.whatsapp,
+        message: formData.message,
         source: "contact-form",
-        // Hidden field that only bots fill in.
-        status: formData.website ? "spam" : "new",
-        utm_source: params.get("utm_source")?.slice(0, 120) ?? null,
-        utm_medium: params.get("utm_medium")?.slice(0, 120) ?? null,
-        utm_campaign: params.get("utm_campaign")?.slice(0, 120) ?? null,
-        referrer: document.referrer.slice(0, 500) || null,
+        website: formData.website,
       });
-      if (error) throw error;
 
       toast.success("Message sent! I'll get back to you soon.");
       setFormData(EMPTY_FORM);
     } catch (err) {
-      console.error("[contact] message was not saved", err);
+      console.error("[contact] message was not sent", err);
       // Keep what the visitor typed and give them another way to reach me.
       setFailed(true);
       toast.error("Your message did not send. Please use WhatsApp or email instead.");

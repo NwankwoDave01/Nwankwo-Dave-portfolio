@@ -37,6 +37,12 @@ To run the project locally:
 
 ```bash
 
+## Contact forms
+
+Both forms post to `api/contact.ts`, which emails the lead through Resend. In Vercel, set `RESEND_API_KEY` under Settings > Environment Variables. Never put the key in the code.
+
+Optional: `CONTACT_TO_EMAIL` changes who gets the leads. `CONTACT_FROM_EMAIL` changes the sender once a domain is verified in Resend.
+
 ## Deployment
 
 The project is deployed on Vercel.
