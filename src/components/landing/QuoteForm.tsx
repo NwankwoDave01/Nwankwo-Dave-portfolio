@@ -8,8 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { buildWhatsAppUrl, trackPixel } from "@/lib/landingConfig";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "@/hooks/use-toast";
+import { sendLead } from "@/lib/sendLead";
 
 const SERVICES = ["Website / App", "Digital Marketing", "AI Video / Content", "Not sure yet"] as const;
 const BUDGETS = ["< $1k", "$1k – $3k", "$3k – $7k", "$7k+"] as const;
@@ -56,6 +55,7 @@ const Choice = <T extends string>({
 
 const QuoteForm = () => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [whatsAppFallback, setWhatsAppFallback] = useState<string | null>(null);
   const navigate = useNavigate();
 
   const {
@@ -106,52 +106,29 @@ const QuoteForm = () => {
       .filter(Boolean)
       .join("\n");
 
-    trackPixel("Lead", { step: "form_submit", service: data.service, budget: data.budget });
-
-    // Capture UTM params + referrer for attribution
-    const params = new URLSearchParams(window.location.search);
-    const isSpam = Boolean(data.website && data.website.length > 0);
-
-    // Save to Supabase first so the lead is never lost.
+    setWhatsAppFallback(null);
     try {
-      const { error } = await supabase.from("leads").insert({
+      await sendLead({
         name: data.name,
         email: data.email,
         whatsapp: data.whatsapp,
-        company: data.company || null,
+        company: data.company,
         service: data.service,
         budget: data.budget,
         timeline: data.timeline,
-        context: data.context || null,
+        message: data.context,
         source: "work-with-dave",
-        status: isSpam ? "spam" : "new",
-        utm_source: params.get("utm_source"),
-        utm_medium: params.get("utm_medium"),
-        utm_campaign: params.get("utm_campaign"),
-        referrer: document.referrer || null,
-        user_agent: navigator.userAgent.slice(0, 500),
+        website: data.website,
       });
-      if (error) throw error;
-      console.info("[lead] saved to Supabase");
     } catch (err) {
-      const e = err as { code?: string; message?: string; details?: string; hint?: string };
-      console.error("[lead] save failed", {
-        code: e?.code,
-        message: e?.message,
-        details: e?.details,
-        hint: e?.hint,
-        raw: err,
-      });
-      toast({
-        title: "Could not save lead — continuing to WhatsApp",
-        description: e?.message ?? "Your request will still reach Dave via WhatsApp.",
-        variant: "destructive",
-      });
+      console.error("[lead] request was not sent", err);
+      // Keep the answers on screen and offer WhatsApp with the details filled in.
+      setWhatsAppFallback(buildWhatsAppUrl(`\n\n${lines}`));
+      return;
     }
 
-    // Open WhatsApp in a new tab with structured details
-    window.open(buildWhatsAppUrl(lines), "_blank", "noopener,noreferrer");
-    // Route to thank-you so conversion event fires once
+    trackPixel("Lead", { step: "form_submit", service: data.service, budget: data.budget });
+    // The thank-you page counts the conversion, so only go there when it was sent.
     navigate("/thank-you");
   };
 
@@ -329,10 +306,25 @@ const QuoteForm = () => {
             </button>
           ) : (
             <button type="submit" disabled={isSubmitting} className="btn-hero">
-              Send Request <Send size={16} />
+              {isSubmitting ? "Sending..." : "Send Request"} <Send size={16} />
             </button>
           )}
         </div>
+
+        {whatsAppFallback && (
+          <p role="alert" className="text-sm text-foreground">
+            Your request did not send.{" "}
+            <a
+              href={whatsAppFallback}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline"
+            >
+              Send it on WhatsApp
+            </a>{" "}
+            or try again.
+          </p>
+        )}
       </form>
     </div>
   );
