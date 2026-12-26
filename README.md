@@ -1,41 +1,31 @@
 # Personal Portfolio Website
 
-This is my personal front-end portfolio website built to showcase selected projects, skills, and experience as a front-end developer.  
-The site focuses on clean UI, responsiveness, and clear presentation of real-world work.
+My portfolio: websites, AI tools and the marketing that brings people to them. A 3D laptop follows the scroll and opens each project on its screen.
 
-## Live Website
-🔗 https://nwankwo-dave-portfolio.vercel.app/ 
+**Live site:** https://nwankwo-dave-portfolio.vercel.app
 
+## Update the content
 
-## Overview
-The portfolio highlights my work across:
-- Front-end website development
-- JavaScript UI components
-- WordPress client projects
-- Front-end interfaces for automation and AI-driven systems
+Almost everything on the home page comes from `src/data/site.ts`:
 
-It is designed to be simple, fast, and easy for recruiters and employers to navigate.
+- **Add a project:** copy a block in `projects` and put 1280x800 `.webp` screenshots in `public/work`. The 3D scroll, colours and filters pick it up.
+- **Filters:** AI, Websites, Video and UGC. Empty ones stay hidden, and the filter row appears once two of them have projects.
+- **Reviews and writing links:** both sections stay hidden until their list has a real entry.
 
-## Featured Projects
-- **Twin Villa Dine** – Hospitality-focused front-end website
-- **Lead Qualification AI Response System** – Front-end showcase for an AI automation system
-- **FAQs Accordion** – Interactive UI component built with vanilla JavaScript
-- **Kingfisher Inn** – Client website built and customized using WordPress
+## 3D and light versions
 
-Each project includes a short description, technologies used, and links to live demos or repositories where applicable.
+The text loads first and the 3D code after it. Phones with little memory, slow or data-saving connections, and people who turned motion off get a light version with still pictures. Add `?view=3d` or `?view=light` to the address to test either one.
 
-## Tech Stack
-- React
-- Vite
-- JavaScript (ES6+)
-- HTML5 & CSS3
-- Git & GitHub
-- Vercel (deployment)
+## Built with
 
-## Local Development
-To run the project locally:
+React 18, Vite, TypeScript, Tailwind CSS, React Three Fiber, GSAP ScrollTrigger, Resend and Vercel.
+
+## Run it locally
 
 ```bash
+npm install
+npm run dev
+```
 
 ## Contact forms
 
@@ -50,11 +40,8 @@ Any changes pushed to the main branch are automatically deployed.
 
 ## Author
 
-Nwankwo Dave
-Front-End Developer
+Nwankwo Ebuka Dave
 
 GitHub: https://github.com/NwankwoDave01
 
 Email: ebukadave2009@gmail.com
-npm install
-npm run dev

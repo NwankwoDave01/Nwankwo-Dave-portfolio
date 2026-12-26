@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "@/components/landing/fonts";
 import LandingNav from "@/components/landing/LandingNav";
 import LandingHero from "@/components/landing/LandingHero";
 import TrustStrip from "@/components/landing/TrustStrip";

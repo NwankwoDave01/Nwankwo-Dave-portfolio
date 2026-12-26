@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "@/components/landing/fonts";
 import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowUpRight, ArrowLeft } from "lucide-react";
 import WhatsAppButton from "@/components/landing/WhatsAppButton";
