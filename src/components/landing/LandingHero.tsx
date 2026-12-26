@@ -14,7 +14,7 @@ const LandingHero = () => (
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
         </span>
-        <span>Available for new engagements · Q2 2026</span>
+        <span>Available for new projects</span>
       </div>
 
       {/* Asymmetric editorial headline */}
@@ -56,8 +56,8 @@ const LandingHero = () => (
 
       {/* Footnote / proof line */}
       <div className="mt-20 pt-8 border-t border-white/10 grid sm:grid-cols-3 gap-6 text-xs text-white/55">
-        <p><span className="text-white/85 font-medium">50+ leads</span> generated for paid-media clients</p>
-        <p><span className="text-white/85 font-medium">+35% traffic</span> via SEO & performance work</p>
+        <p><span className="text-white/85 font-medium">50+ leads</span> generated for marketing clients</p>
+        <p><span className="text-white/85 font-medium">Build + market</span> websites, ads and content in one place</p>
         <p><span className="text-white/85 font-medium">2–4 weeks</span> typical delivery, fixed scope</p>
       </div>
     </div>

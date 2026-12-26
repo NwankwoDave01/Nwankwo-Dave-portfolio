@@ -72,6 +72,12 @@ const Services = () => {
             </div>
           ))}
         </div>
+
+        <div className="mt-12 text-center">
+          <a href="/work-with-dave" className="btn-outline-hero">
+            See how I work and what it costs
+          </a>
+        </div>
       </div>
     </section>
   );

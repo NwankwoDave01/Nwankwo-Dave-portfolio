@@ -21,7 +21,7 @@ const LandingFooter = () => {
           <p>© {year} Nwankwo Ebuka Dave · Lagos, NG · Working worldwide</p>
           <div className="flex items-center gap-5">
             <a href={landingConfig.portfolioUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Portfolio</a>
-            <a href="https://www.linkedin.com/in/nwankwo-dave-e6" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors inline-flex items-center gap-1.5">
+            <a href="https://www.linkedin.com/in/nwankwo-ebukadave" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors inline-flex items-center gap-1.5">
               <Linkedin size={13} /> LinkedIn
             </a>
             <a href={`mailto:${landingConfig.email}`} className="hover:text-accent transition-colors inline-flex items-center gap-1.5">

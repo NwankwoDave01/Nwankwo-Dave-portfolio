@@ -1,8 +1,8 @@
 import { ArrowUpRight, Trophy } from "lucide-react";
 
 const proof = [
-  { title: "Teamsource Website Optimization", role: "Web Performance & Paid Media", result: "+35% traffic · 50+ qualified leads via paid campaigns.", tags: ["WordPress", "Google Ads", "Meta Ads", "GA4"] },
-  { title: "Paid Ads Lead Generation", role: "Paid Media Specialist", result: "-40% cost per lead · Scalable acquisition funnel with clear ROI.", tags: ["Google Ads", "Meta Ads", "GTM", "HubSpot"] },
+  { title: "Teamsource Website Optimization", role: "Web Performance & Paid Media", result: "A faster site with a repeatable system for collecting leads.", tags: ["WordPress", "Google Ads", "Meta Ads", "GA4"] },
+  { title: "Paid Ads Lead Generation", role: "Paid Media Specialist", result: "50+ qualified leads for two Teamsource clients.", tags: ["Google Ads", "Meta Ads", "GTM", "HubSpot"] },
   { title: "AI-Powered Content System", role: "AI Content Systems Architect", result: "Powering content output across multiple agency client accounts.", tags: ["AI/ML", "Meta Suite", "Buffer", "Canva"] },
 ];
 

@@ -63,7 +63,7 @@ const Hero = () => {
         {/* Social Links */}
         <div className="flex items-center justify-center gap-4 opacity-0 animate-fade-in animate-delay-500">
           <a
-            href="https://www.linkedin.com/in/nwankwo-dave-e6"
+            href="https://www.linkedin.com/in/nwankwo-ebukadave"
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 flex items-center justify-center rounded-xl glass-card text-muted-foreground hover:text-accent hover:border-accent/30 transition-all duration-300"

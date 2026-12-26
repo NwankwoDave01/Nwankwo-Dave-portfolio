@@ -13,7 +13,7 @@ const projects: ProjectDetail[] = [
     role: "Web Performance & Paid Media Specialist",
     problem: "The company's website had slow load times, poor search visibility, and no structured lead generation system — resulting in missed growth opportunities.",
     solution: "Conducted a full technical audit, optimized site speed and on-page SEO, set up Google Analytics & Search Console, launched targeted Google and Meta ad campaigns, and built automated lead nurturing workflows with n8n.",
-    result: "Improved website traffic by 35%, generated 50+ qualified leads through paid campaigns, and established a repeatable system for ongoing lead acquisition and nurturing.",
+    result: "A faster website that is easier to find in search, with a repeatable system for collecting and following up on leads.",
   },
   {
     title: "Paid Ads Lead Generation",
@@ -24,7 +24,7 @@ const projects: ProjectDetail[] = [
     role: "Paid Media Specialist",
     problem: "The client was spending on ads without proper tracking, optimization, or landing page strategy — leading to high cost-per-lead and low conversion rates.",
     solution: "Rebuilt campaign structure with proper audience segmentation, conversion tracking via GTM, optimized landing pages, A/B tested ad creatives, and implemented CRM integration for lead follow-up.",
-    result: "Reduced cost-per-lead by 40%, increased conversion rate on landing pages, and built a scalable paid acquisition funnel with clear attribution and ROI tracking.",
+    result: "Generated 50+ qualified leads for two Teamsource clients, with clear tracking from the ad to the enquiry.",
   },
   {
     title: "AI-Powered Instagram Content System",
