@@ -20,7 +20,10 @@ export const landingConfig = {
 export const buildWhatsAppUrl = (extra?: string) => {
   const base = `https://wa.me/${landingConfig.whatsappNumber}`;
   const text = encodeURIComponent(
-    (landingConfig.whatsappMessage + (extra ?? "")).slice(0, 900)
+    (landingConfig.whatsappMessage + (extra ?? ""))
+      .slice(0, 900)
+      // Never cut an emoji in half: encodeURIComponent throws on that.
+      .replace(/[\uD800-\uDBFF]$/, "")
   );
   return `${base}?text=${text}`;
 };

@@ -2,9 +2,20 @@ import { useState } from "react";
 import { Mail, Send, Linkedin, ArrowRight, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { supabase } from "@/integrations/supabase/client";
+import { buildWhatsAppUrl } from "@/lib/landingConfig";
+
+const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "", website: "" };
+
+const FIELDS = [
+  { id: "name", label: "Your Name", type: "text", placeholder: "John Doe", required: true, minLength: 1, maxLength: 80, autoComplete: "name" },
+  { id: "email", label: "Your Email", type: "email", placeholder: "john@example.com", required: true, minLength: 3, maxLength: 160, autoComplete: "email" },
+  { id: "whatsapp", label: "WhatsApp Number (optional)", type: "tel", placeholder: "+234 800 000 0000", required: false, minLength: 4, maxLength: 30, autoComplete: "tel" },
+] as const;
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [failed, setFailed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
 
@@ -14,11 +25,41 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    toast.success("Message sent! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
-    setIsSubmitting(false);
+    setFailed(false);
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const { error } = await supabase.from("leads").insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        // The leads table needs these columns, so say plainly when they were not asked for.
+        whatsapp: formData.whatsapp.trim() || "Not given",
+        service: "Contact form message",
+        budget: "Not given",
+        timeline: "Not given",
+        context: formData.message.trim(),
+        source: "contact-form",
+        // Hidden field that only bots fill in.
+        status: formData.website ? "spam" : "new",
+        utm_source: params.get("utm_source")?.slice(0, 120) ?? null,
+        utm_medium: params.get("utm_medium")?.slice(0, 120) ?? null,
+        utm_campaign: params.get("utm_campaign")?.slice(0, 120) ?? null,
+        referrer: document.referrer.slice(0, 500) || null,
+      });
+      if (error) throw error;
+
+      toast.success("Message sent! I'll get back to you soon.");
+      setFormData(EMPTY_FORM);
+    } catch (err) {
+      console.error("[contact] message was not saved", err);
+      // Keep what the visitor typed and give them another way to reach me.
+      setFailed(true);
+      toast.error("Your message did not send. Please use WhatsApp or email instead.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -42,11 +83,8 @@ const Contact = () => {
             {/* Contact form */}
             <form onSubmit={handleSubmit} className="lg:col-span-3 space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
-                {[
-                  { id: "name", label: "Your Name", type: "text", placeholder: "John Doe" },
-                  { id: "email", label: "Your Email", type: "email", placeholder: "john@example.com" },
-                ].map((field) => (
-                  <div key={field.id}>
+                {FIELDS.map((field) => (
+                  <div key={field.id} className={field.id === "whatsapp" ? "sm:col-span-2" : undefined}>
                     <label htmlFor={field.id} className="block text-sm font-medium text-foreground mb-2">
                       {field.label}
                     </label>
@@ -54,9 +92,12 @@ const Contact = () => {
                       type={field.type}
                       id={field.id}
                       name={field.id}
-                      value={formData[field.id as keyof typeof formData]}
+                      value={formData[field.id]}
                       onChange={handleChange}
-                      required
+                      required={field.required}
+                      minLength={field.minLength}
+                      maxLength={field.maxLength}
+                      autoComplete={field.autoComplete}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-secondary text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/50 transition-all text-sm"
                       placeholder={field.placeholder}
                     />
@@ -74,11 +115,39 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  maxLength={1000}
                   rows={5}
                   className="w-full px-4 py-3 rounded-xl border border-border bg-secondary text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/50 transition-all resize-none text-sm"
                   placeholder="Tell me about your project or goals..."
                 />
               </div>
+
+              {/* Hidden from people; bots tend to fill it in */}
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              {failed && (
+                <p role="alert" className="text-sm text-foreground">
+                  Your message did not send.{" "}
+                  <a
+                    href={buildWhatsAppUrl(`\n\nName: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent underline"
+                  >
+                    Send it on WhatsApp
+                  </a>{" "}
+                  or email me at ebukadave2009@gmail.com.
+                </p>
+              )}
 
               <button
                 type="submit"
@@ -107,13 +176,13 @@ const Contact = () => {
               <div>
                 <h3 className="font-display font-semibold text-foreground text-sm mb-3">LinkedIn</h3>
                 <a
-                  href="https://www.linkedin.com/in/nwankwo-dave-e6"
+                  href="https://www.linkedin.com/in/nwankwo-ebukadave"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors group"
                 >
                   <Linkedin size={16} />
-                  nwankwo-dave-e6
+                  nwankwo-ebukadave
                   <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                 </a>
               </div>

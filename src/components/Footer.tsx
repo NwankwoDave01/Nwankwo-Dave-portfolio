@@ -20,7 +20,7 @@ const Footer = () => {
           {/* Links */}
           <div className="flex items-center gap-3">
             <a
-              href="https://www.linkedin.com/in/nwankwo-dave-e6"
+              href="https://www.linkedin.com/in/nwankwo-ebukadave"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-muted-foreground hover:text-accent hover:border-accent/30 transition-all duration-300"

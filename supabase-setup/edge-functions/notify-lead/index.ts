@@ -7,7 +7,7 @@
 //   Verify JWT: OFF (trigger calls it with a shared secret instead)
 //
 // Required secrets (Project Settings → Edge Functions → Secrets):
-//   RESEND_API_KEY    re_DWXP6Zfd_5ZucqRoTDoPvgsAYQuSAKq9R
+//   RESEND_API_KEY    (paste your key in Supabase only, never in this file)
 //   NOTIFY_TO_EMAIL   ebukadave2009@gmail.com
 //   TRIGGER_SECRET    (the random string below — keep it secret)
 // =====================================================================

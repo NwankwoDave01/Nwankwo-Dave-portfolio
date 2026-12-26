@@ -4,11 +4,11 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 const experiences = [
   {
     company: "Teamsource",
-    role: "Web Performance & Paid Media Specialist",
-    period: "Recent",
+    role: "Web Specialist: Web Development & Digital Marketing",
+    period: "Current",
     highlights: [
-      "Improved website traffic by 35% through SEO and website optimization",
-      "Generated 50+ qualified leads through targeted Google & Meta ad campaigns",
+      "Optimised client websites for speed, search visibility and more enquiries",
+      "Generated 50+ qualified leads for two Teamsource clients through Google & Meta ad campaigns",
       "Enhanced website speed, usability, and search visibility across all pages",
       "Implemented marketing automation workflows using n8n for lead nurturing",
     ],

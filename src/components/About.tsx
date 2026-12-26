@@ -56,17 +56,11 @@ const About = () => {
             </p>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                { value: "35%", label: "Traffic Increase" },
-                { value: "50+", label: "Leads Generated" },
-                { value: "75%", label: "Faster Response" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center p-4 rounded-xl bg-secondary/50 border border-border">
-                  <p className="text-2xl font-bold font-display gradient-text">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
-                </div>
-              ))}
+            <div className="p-4 rounded-xl bg-secondary/50 border border-border flex items-center gap-4">
+              <p className="text-2xl font-bold font-display gradient-text">50+</p>
+              <p className="text-sm text-muted-foreground">
+                qualified leads generated for two Teamsource clients through Google & Meta ads
+              </p>
             </div>
           </div>
 
