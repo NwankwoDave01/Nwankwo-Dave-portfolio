@@ -208,7 +208,7 @@ const Index = () => {
               <h2>Building next</h2>
               <div>
                 <p className="soft max-w-[36rem]">
-                  Three AI tools, one at a time. Each one goes up here when it works and has been tested.
+                  More AI tools, one at a time. Each one goes up here when it works and has been tested.
                 </p>
                 <ul className="mt-6 grid gap-2 text-xl font-semibold md:text-2xl">
                   {buildingNext.map((b) => <li key={b}>{b}</li>)}

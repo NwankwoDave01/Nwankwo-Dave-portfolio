@@ -156,6 +156,7 @@
 }
 
 /* Light version: same words, still pictures. */
+.home[data-view="light"] .filters { position: static; height: auto; padding-top: 1.5rem; }
 .home[data-view="light"] .panel > .hold { position: static; min-height: 0; padding-block: 3.5rem; }
 .home[data-view="light"] .panel.hero > .hold { padding-top: 7rem; }
 .home[data-view="light"] .points { display: grid; gap: 0.7rem; }

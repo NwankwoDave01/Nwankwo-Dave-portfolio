@@ -23,6 +23,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "booking-agent",
+    title: "WhatsApp Booking Agent",
+    category: "AI",
+    summary:
+      "An AI agent that answers customers, books, moves and cancels appointments, and keeps the diary up to date.",
+    role: "Design and code. Built for WhatsApp, with a demo you can try in your browser.",
+    points: [
+      "Two people can never book the same time",
+      "Receipts come from the booking system, not the AI",
+      "Works for any business that takes appointments",
+    ],
+    url: "https://whatsapp-booking-agent.ebukadave2009.workers.dev/?business=dental",
+    linkLabel: "Chat with it",
+    codeUrl: "https://github.com/NwankwoDave01/whatsapp-booking-agent",
+    glow: "#6fe3ac",
+    shots: [
+      { src: "/work/booking-dental.webp", alt: "Booking agent demo: a dental check-up booked by chat, shown in the clinic's diary" },
+      { src: "/work/booking-car.webp", alt: "Booking agent demo: a car wash booked by chat, shown in the shop's diary" },
+    ],
+  },
+  {
     id: "ts-360",
     title: "TS-360 Suite",
     category: "Websites",
@@ -68,7 +89,6 @@ export const projects: Project[] = [
 
 /** Shown as a short "building next" list. Remove a line once the project moves into `projects`. */
 export const buildingNext: string[] = [
-  "WhatsApp booking agent",
   "Company document assistant",
   "Receipt and invoice reader",
 ];
