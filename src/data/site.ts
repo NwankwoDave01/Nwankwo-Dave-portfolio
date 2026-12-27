@@ -44,6 +44,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "document-assistant",
+    title: "Company Document Assistant",
+    category: "AI",
+    summary:
+      "Staff ask a question and get the answer from the company's own files, with the exact sentence that proves it.",
+    role: "Design and code. The demo uses a made-up company with eight documents.",
+    points: [
+      "Passed 48 of 50 test questions on 27 December 2026",
+      "If the files do not say, it tells you so",
+      "Blocks figures that are not in the files",
+    ],
+    url: "https://company-document-assistant.ebukadave2009.workers.dev/",
+    linkLabel: "Ask it something",
+    codeUrl: "https://github.com/NwankwoDave01/company-document-assistant",
+    glow: "#ff8fa6",
+    shots: [
+      { src: "/work/documents-hotel.webp", alt: "Document assistant demo: the hotel limit for Abuja, with the sentence highlighted in the expenses update" },
+      { src: "/work/documents-stolen.webp", alt: "Document assistant demo: what to do about a stolen phone, with the rule highlighted in the security policy" },
+    ],
+  },
+  {
     id: "ts-360",
     title: "TS-360 Suite",
     category: "Websites",
@@ -89,7 +110,6 @@ export const projects: Project[] = [
 
 /** Shown as a short "building next" list. Remove a line once the project moves into `projects`. */
 export const buildingNext: string[] = [
-  "Company document assistant",
   "Receipt and invoice reader",
 ];
 

@@ -112,9 +112,9 @@ const Index = () => {
             <div className="hold wrap">
               <div className="duo">
                 <div className="copy">
-                  <h1>I build websites and AI tools, and I know how to market them.</h1>
+                  <h1>I build AI assistants that answer your customers and your staff.</h1>
                   <p className="soft mt-5 max-w-[34rem] md:text-xl">
-                    I am Dave, a web specialist in Lagos. I work with businesses anywhere.
+                    I am Dave, in Lagos. They work from your own prices, diary and documents.
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
                     <a href="#contact" className="key">Start a project</a>
@@ -208,7 +208,7 @@ const Index = () => {
               <h2>Building next</h2>
               <div>
                 <p className="soft max-w-[36rem]">
-                  More AI tools, one at a time. Each one goes up here when it works and has been tested.
+                  One more AI tool. It goes up here when it works and has been tested.
                 </p>
                 <ul className="mt-6 grid gap-2 text-xl font-semibold md:text-2xl">
                   {buildingNext.map((b) => <li key={b}>{b}</li>)}
@@ -257,7 +257,7 @@ const Index = () => {
                 Most people do one or the other. Doing both means the site I build already has the ads, the search and the
                 enquiry form thought through, and you deal with one person.
               </p>
-              <p className="soft">I also write newsletters and blogs, and I am building my first set of AI tools for businesses.</p>
+              <p className="soft">I now build AI assistants for businesses, and I test each one before I show it. I also write newsletters and blogs.</p>
               <p><Link to="/hire" className="link">Hiring for your team? See my experience</Link></p>
             </div>
           </section>
