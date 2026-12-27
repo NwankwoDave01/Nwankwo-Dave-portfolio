@@ -32,7 +32,7 @@ const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const screenCentre = v(0, 1.0, -1.34);
 
 const buildPoses = (count: number): Pose[] => [
-  { target: v(0, 0.62, -0.35), from: v(-0.62, 0.5, 1).normalize(), fit: [4.1, 2.9], side: 0.235, lift: -0.23 },
+  { target: v(0, 0.62, -0.35), from: v(-0.62, 0.5, 1).normalize(), fit: [4.1, 2.9], side: 0.235, lift: -0.285 },
   ...Array.from({ length: count }, (_, i): Pose => ({
     target: screenCentre,
     from: v(i % 2 ? 0.2 : -0.2, 0.3, 1).normalize(),

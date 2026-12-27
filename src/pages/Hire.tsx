@@ -25,6 +25,7 @@ const jobs = [
 ];
 
 const skills = [
+  ["AI", "Document search with quoted sources (RAG), booking agents with tools, testing AI answers, Cloudflare Workers AI"],
   ["Web", "React, TypeScript, JavaScript, WordPress, Shopify"],
   ["Ads", "Google Ads, Meta Ads, ClickFunnels, Systeme.io"],
   ["Search and tracking", "GA4, Search Console, Tag Manager"],
@@ -46,7 +47,7 @@ const Hire = () => {
         <Link to="/" className="link">Back to the portfolio</Link>
         <h1 className="mt-10 max-w-[18ch]">Experience and skills</h1>
         <p className="soft mt-5 max-w-[36rem] md:text-xl">
-          Web specialist in Lagos, open to remote roles that mix building websites with marketing them.
+          Web specialist in Lagos who builds AI assistants. Open to remote roles in AI development, web development, or both.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
           <a className="key" href={`mailto:${profile.email}`}>Email me</a>
